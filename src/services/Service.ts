@@ -1,17 +1,40 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'https://blogpessoal-spring-ne01.onrender.com'
+    baseURL: 'https://blogpessoal-luzm.onrender.com'
 })
 
-//Função Cadastrar Usuário
+// Função Cadastrar Usuário
 export const cadastrarUsuario = async (url: string, dados: Object, setDados: Function) => {
-  const resposta = await api.post(url, dados)
-  setDados(resposta.data)
+    const resposta = await api.post(url, dados)
+    setDados(resposta.data)
 }
 
-//Função Autenticar Usuário
+// Função Autenticar Usuário
 export const login = async (url: string, dados: Object, setDados: Function) => {
-  const resposta = await api.post(url, dados)
-  setDados(resposta.data)
+    const resposta = await api.post(url, dados)
+    setDados(resposta.data)
+}
+
+// Função de consulta com token
+export const buscar = async (url: string, setDados: Function, header: Object) => {
+    const resposta = await api.get(url, header);
+    setDados(resposta.data);
+}
+
+// Função Cadastrar com token
+export const cadastrar = async (url: string, dados: Object, setDados: Function, header: Object) => {
+    const resposta = await api.post(url, dados, header);
+    setDados(resposta.data);
+}
+
+// Função Atualizar com token
+export const atualizar = async (url: string, dados: Object, setDados: Function, header: Object) => {
+    const resposta = await api.put(url, dados, header);
+    setDados(resposta.data);
+}
+
+// Função Deletar com token
+export const deletar = async (url: string, header: Object) => {
+    await api.delete(url, header);
 }
