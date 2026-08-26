@@ -12,31 +12,36 @@ function ListaTemas() {
     // Redirecionar o usuário para uma outra rota
     const navigate = useNavigate();
 
-    // Estado responsável por controlar o Loader (animação de carregamento)
+    // Estado responsável por controlar o Loader
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
-    // Estado responsável por armazenar todos os temas persistidos no Backend (API)
+    // Estado responsável por armazenar todos os temas
     const [temas, setTemas] = useState<Tema[]>([]);
 
-    // Consumo da Context para obter os dados do usuário autenticado (estado usuário)
-    // e a função handleLogout para efetuar logout caso o token seja inválido
+    // Consumo da Context
     const { usuario, handleLogout } = useContext(AuthContext);
     const token = usuario.token;
 
     // useEffect para monitorar o token
-    useEffect( () => {
+    useEffect(() => {
+
         if (token === "") {
             alert("Você precisa estar logado!");
             navigate("/");
         }
+
     }, [token]);
 
-    // useEffect responsável por executar a função buscarTemas
-    useEffect( () => {
-        buscarTemas();
-    }, [temas.length]);
+    // Buscar os temas quando o token estiver disponível
+    useEffect(() => {
 
-    // Função responsável por buscar todos os temas no Backend (API)
+        if (token !== "") {
+            buscarTemas();
+        }
+
+    }, [token]);
+
+    // Função responsável por buscar todos os temas
     async function buscarTemas() {
 
         setIsLoading(true);
@@ -45,17 +50,19 @@ function ListaTemas() {
 
             await buscar(`/temas`, setTemas, {
                 headers: { Authorization: token }
-            })    
+            })
 
         } catch (error) {
+
             if (axios.isAxiosError(error) && error.response?.status === 401) {
                 alert(`Erro ao consultar os temas: ${error.response.status}`);
                 handleLogout();
-            } 
+            }
+
         } finally {
             setIsLoading(false);
         }
-        
+
     }
 
     return (
@@ -67,6 +74,7 @@ function ListaTemas() {
             )}
 
             <div className="flex justify-center w-full my-4">
+
                 <div className="container flex flex-col">
 
                     {!isLoading && temas.length === 0 && (
@@ -79,9 +87,9 @@ function ListaTemas() {
                         lg:grid-cols-3 gap-8">
 
                         {
-                            temas.map ((tema) => (
+                            temas.map((tema) => (
 
-                                <CardTema 
+                                <CardTema
                                     key={tema.id}
                                     tema={tema}
                                 />
@@ -90,7 +98,9 @@ function ListaTemas() {
                         }
 
                     </div>
+
                 </div>
+
             </div>
         </>
     )

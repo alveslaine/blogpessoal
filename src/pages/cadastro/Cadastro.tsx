@@ -1,7 +1,7 @@
 import { useEffect, useState, type ChangeEvent, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom"
-import type Usuario from "../../../models/Usuario";
-import { cadastrarUsuario } from "../../../services/Service";
+import type Usuario from "../../models/Usuario";
+import { cadastrarUsuario } from "../../services/Service";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
 

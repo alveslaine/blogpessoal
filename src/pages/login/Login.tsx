@@ -2,8 +2,8 @@ import { useContext, useEffect, useState, type ChangeEvent, type SyntheticEvent 
 import { Link, useNavigate } from "react-router-dom";
 
 import { ClipLoader } from "react-spinners";
-import { AuthContext } from "../../../contexts/AuthContext";
-import type UsuarioLogin from "../../../models/UsuarioLogin";
+import { AuthContext } from "../../contexts/AuthContext";
+import type UsuarioLogin from "../../models/UsuarioLogin";
  
 function Login() {
  
@@ -64,6 +64,11 @@ function Login() {
                             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
                         />
                     </div>
+                    
+                    <button
+                        type='submit'
+                        className="rounded bg-indigo-400 flex justify-center
+                                   hover:bg-indigo-900 text-white w-1/2 py-2">
                     {
                         isLoading ? (
                             <ClipLoader
@@ -74,10 +79,6 @@ function Login() {
                             <span>Entrar</span>
                         )
                     }
-                    <button
-                        type='submit'
-                        className="rounded bg-indigo-400 flex justify-center
-                                   hover:bg-indigo-900 text-white w-1/2 py-2">
                         <span>Entrar</span>
                     </button>
  
