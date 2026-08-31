@@ -5,6 +5,7 @@ import { AuthContext } from "../../../contexts/AuthContext";
 import type Tema from "../../../models/Tema";
 import { buscar, deletar } from "../../../services/Service";
 import { ClipLoader } from "react-spinners";
+import { ToastAlerta } from "../../../utils/ToastAlerta";
 
 function DeletarTema() {
 
@@ -27,18 +28,14 @@ function DeletarTema() {
 
     // Função responsável por buscar um tema pelo ID no Backend (API)
     async function buscarTemaPorId() {
-
         setIsLoading(true);
-
         try {
-
             await buscar(`/temas/${id}`, setTema, {
                 headers: { Authorization: token }
             })    
-
         } catch (error) {
             if (axios.isAxiosError(error) && error.response?.status === 401) {
-                alert(`Erro ao consultar os temas: ${error.response.status}`);
+                ToastAlerta(`Erro ao consultar os temas: ${error.response.status}`, "erro");
                 handleLogout();
             } 
         } finally {
@@ -53,46 +50,36 @@ function DeletarTema() {
         }
     }, [id])
 
-
     // useEffect para monitorar o token
     useEffect( () => {
         if (token === "") {
-            alert("Você precisa estar logado!");
+            ToastAlerta("Você precisa estar logado!", "info");
             navigate("/");
         }
     }, [token]);
-
 
     function retornar() {
         navigate("/temas");
     }
 
-
     // Função responsável por deletar um tema pelo ID no Backend (API)
     async function deletarTema() {
-
         setIsLoading(true);
-
         try {
-
             await deletar(`/temas/${id}`, {
                 headers: { Authorization: token }
             })    
-            alert("Tema deletado com sucesso!");
-
+             ToastAlerta("Tema deletado com sucesso!", "sucesso");
         } catch (error) {
             if (axios.isAxiosError(error) && error.response?.status === 401) {
-                alert(`Erro ao deletar o tema: ${error.response.status}`);
+                ToastAlerta(`Erro ao deletar o tema: ${error.response.status}`, "erro");
                 handleLogout();
             } 
         } finally {
             setIsLoading(false);
         }     
-
         retornar();
-
     }
-
 
     return (
         <div className="container w-1/3 mx-auto">

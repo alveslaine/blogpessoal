@@ -5,6 +5,7 @@ import type Tema from "../../../models/Tema";
 import axios from "axios";
 import { buscar, atualizar, cadastrar } from "../../../services/Service";
 import { ClipLoader } from "react-spinners";
+import { ToastAlerta } from "../../../utils/ToastAlerta";
 
 function FormTema() {
 
@@ -26,22 +27,16 @@ function FormTema() {
 
     // Função responsável por buscar um tema pelo ID
     async function buscarTemaPorId() {
-
         setIsLoading(true);
-
         try {
-
             await buscar(`/temas/${id}`, setTema, {
                 headers: { Authorization: token }
             })
-
         } catch (error) {
-
             if (axios.isAxiosError(error) && error.response?.status === 401) {
-                alert(`Erro ao consultar os temas: ${error.response.status}`);
+                ToastAlerta(`Erro ao consultar os temas: ${error.response.status}`, "erro");
                 handleLogout();
             }
-
         } finally {
             setIsLoading(false);
         }
@@ -49,92 +44,64 @@ function FormTema() {
 
     // useEffect para monitorar o id
     useEffect(() => {
-
         if (id !== undefined) {
             buscarTemaPorId();
         }
-
     }, [id]);
 
     // useEffect para monitorar o token
     useEffect(() => {
-
         if (token === "") {
-            alert("Você precisa estar logado!");
+            ToastAlerta("Você precisa estar logado!", "info");
             navigate("/");
         }
-
     }, [token]);
 
     // Função responsável por atualizar o estado tema
     function atualizarEstado(e: ChangeEvent<HTMLInputElement>) {
-
         setTema({
             ...tema,
             [e.target.name]: e.target.value,
         })
-
     }
 
     // Função responsável por enviar POST ou PUT
     async function gerarNovoTema(e: SyntheticEvent<HTMLFormElement>) {
-
         e.preventDefault();
-
         setIsLoading(true);
-
         if (id !== undefined) {
-
             try {
-
                 await atualizar(`/temas`, tema, setTema, {
                     headers: { Authorization: token }
                 });
-
-                alert("Tema atualizado com sucesso!");
-
+                 ToastAlerta("Tema atualizado com sucesso!", "sucesso");
             } catch (error) {
-
                 if (axios.isAxiosError(error)) {
-
-                    alert(`Erro ao atualizar o tema: ${error.response?.status}`);
-
+                    ToastAlerta(`Erro ao atualizar o tema: ${error.response?.status}`, "erro");
                     if (error.response?.status === 401) {
                         handleLogout();
                     }
-
                     setIsLoading(false);
                     return;
                 }
-
             }
-
         } else {
-
             try {
-
                 await cadastrar(`/temas`, tema, setTema, {
                     headers: { Authorization: token }
                 });
-
-                alert("Tema cadastrado com sucesso!");
-
+                ToastAlerta("Tema cadastrado com sucesso!", "sucesso");
             } catch (error) {
-
                 if (axios.isAxiosError(error)) {
-
-                    alert(`Erro ao cadastrar o tema: ${error.response?.status}`);
-
+                    ToastAlerta(`Erro ao cadastrar o tema: ${error.response?.status}`, "erro");
                     if (error.response?.status === 401) {
                         handleLogout();
                     }
-
                     setIsLoading(false);
                     return;
                 }
             }
         }
-
         setIsLoading(false);
         retornar();
     }
@@ -145,22 +112,17 @@ function FormTema() {
 
     return (
         <div className="container flex flex-col items-center justify-center mx-auto">
-
             <h1 className="text-4xl text-center my-8">
                 {id === undefined ? "Cadastrar" : "Editar"} Tema
             </h1>
-
             <form
                 className="w-1/2 flex flex-col gap-4"
                 onSubmit={gerarNovoTema}
             >
-
                 <div className="flex flex-col gap-2">
-
                     <label htmlFor="descricao">
                         Descrição do Tema
                     </label>
-
                     <input
                         type="text"
                         placeholder="Descreva aqui seu tema"
@@ -172,15 +134,12 @@ function FormTema() {
                             atualizarEstado(e)
                         }
                     />
-
                 </div>
-
                 <button
                     className="rounded text-slate-100 bg-indigo-400
                         hover:bg-indigo-800 w-1/2 py-2 mx-auto flex justify-center"
                     type="submit"
                 >
-
                     {
                         isLoading ? (
                             <ClipLoader
@@ -193,11 +152,8 @@ function FormTema() {
                             </span>
                         )
                     }
-
                 </button>
-
             </form>
-
         </div>
     );
 }

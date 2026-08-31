@@ -4,6 +4,7 @@ import type Usuario from "../../models/Usuario";
 import { cadastrarUsuario } from "../../services/Service";
 import axios from "axios";
 import { ClipLoader } from "react-spinners";
+import { ToastAlerta } from "../../utils/ToastAlerta";
 
 function Cadastro() {
   // Redireciona o usuário
@@ -23,7 +24,6 @@ function Cadastro() {
 
   //Estado que guarda senha
   const[confirmarSenha, setConfirmarSenha] = useState<string>('')
-
   useEffect(() => {
     if(usuario.id !== 0){
       retornar();
@@ -48,7 +48,7 @@ function Cadastro() {
     e.preventDefault();
 
     if (confirmarSenha !== usuario.senha || usuario.senha.length < 8){
-    alert("Senhas não conferem e/ou não possuem pelo menos 8 caracteres");
+    ToastAlerta("Senha não confere e/ou não possui pelo menos 8 caracteres", "info");
     setUsuario({...usuario, senha: ''});
     setConfirmarSenha('');
     return;
@@ -56,12 +56,12 @@ function Cadastro() {
     setIsLoading(true);
   try{
     await cadastrarUsuario(`/usuarios/cadastrar`, usuario, setUsuario);
-    alert("Usuário cadastrado com sucesso!");
+    ToastAlerta("Usuário cadastrado com sucesso!", "sucesso");
   }catch(error){
     if(axios.isAxiosError(error) && error.response){
-      alert(`Erro ao cadastrar o usuário: ${error.response.status}`)
+      ToastAlerta(`Erro ao cadastrar o usuário: ${error.response.status}`, "erro");
     }else{
-      alert("Erro ao cadastrar o usuário! Verifique a conexão com a API!")
+      ToastAlerta("Erro ao cadastrar o usuário! Verifique a conexão com a API!", "erro")
     } 
     }finally{
       setIsLoading(false);

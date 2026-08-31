@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState, type ChangeEvent, type SyntheticEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
 import { ClipLoader } from "react-spinners";
 import { AuthContext } from "../../contexts/AuthContext";
 import type UsuarioLogin from "../../models/UsuarioLogin";
@@ -64,7 +63,6 @@ function Login() {
                             onChange={(e: ChangeEvent<HTMLInputElement>) => atualizarEstado(e)}
                         />
                     </div>
-                    
                     <button
                         type='submit'
                         className="rounded bg-indigo-400 flex justify-center
@@ -79,11 +77,8 @@ function Login() {
                             <span>Entrar</span>
                         )
                     }
-                        <span>Entrar</span>
                     </button>
- 
                     <hr className="border-slate-800 w-full" />
- 
                     <p>
                         Ainda não tem uma conta?{' '}
                         <Link to="/cadastro" className="text-indigo-800 hover:underline">
